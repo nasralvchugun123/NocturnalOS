@@ -1,0 +1,46 @@
+; USBXHCI.INF
+
+; Installation file for USB xHCI (USB 3.x) host controllers
+
+[Version]
+Signature  = "$Windows NT$"
+LayoutFile = layout.inf
+Class      = USB
+ClassGUID  = {36FC9E60-C465-11CF-8056-444553540000}
+Provider   = %NocturnalOS%
+DriverVer  = 10/28/2026,0.01.0.0
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[Manufacturer]
+%GenericMfg% = GenericMfg
+
+[GenericMfg]
+; every PCI device with class 0C, subclass 03, programming interface 30 (xHCI)
+%XhciController.DeviceDesc% = XhciInstall,PCI\CC_0C0330
+
+;------------------------------ USB xHCI DRIVER ------------------------------
+
+[XhciInstall.NT]
+CopyFiles = XhciCopyFiles.NT
+
+[XhciCopyFiles.NT]
+usbxhci.sys
+
+[XhciInstall.NT.Services]
+AddService = usbxhci, 0x00000002, XhciServiceInstall
+
+[XhciServiceInstall]
+ServiceType    = 1
+StartType      = 0
+ErrorControl   = 1
+ServiceBinary  = %12%\usbxhci.sys
+LoadOrderGroup = Boot Bus Extender
+
+;---------------------------------- STRINGS ----------------------------------
+
+[Strings]
+NocturnalOS = "NocturnalOS"
+GenericMfg = "(Generic USB host controllers)"
+XhciController.DeviceDesc = "USB xHCI Host Controller"

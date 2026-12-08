@@ -1,0 +1,64 @@
+
+function(add_bootvid _target _configfile)
+    cmake_parse_arguments(_bviddata "" "NAME_ON_CD" "SOURCES" ${ARGN})
+
+    # Handle the spec file for the dll name
+    spec2def(${_target}.dll bootvid.spec ADD_IMPORTLIB)
+
+    # Set default values for the version resource file
+    set(REACTOS_STR_INTERNAL_NAME "$<TARGET_NAME:${_target}>")
+    set(REACTOS_STR_ORIGINAL_FILENAME "$<TARGET_FILE_NAME:${_target}>")
+
+    # Include the per-target definitions:
+    # NO_VIDEO_GRAPHICS, COMPILE_DEFINITIONS, MODULE_HEADER, and SOURCE
+    include(${_configfile})
+    list(APPEND SOURCE ${_bviddata_SOURCES})
+
+    # Manage the module-specific header for precomp.h
+    if(MODULE_HEADER)
+        #get_filename_component(MODULE_HEADER "${MODULE_HEADER}" ABSOLUTE)
+        file(RELATIVE_PATH MODULE_HEADER "${CMAKE_CURRENT_SOURCE_DIR}" "${MODULE_HEADER}")
+        #string(REPLACE "\\" "/" MODULE_HEADER "${MODULE_HEADER}")
+        file(TO_CMAKE_PATH "${MODULE_HEADER}" MODULE_HEADER)
+        list(APPEND COMPILE_DEFINITIONS "MODULE_HEADER=\"${MODULE_HEADER}\"")
+    endif()
+
+    # Add the common sources, with or without graphics support
+    list(APPEND SOURCE console.c precomp.h)
+    if(NO_VIDEO_GRAPHICS)
+        list(APPEND COMPILE_DEFINITIONS NO_VIDEO_GRAPHICS)
+    else()
+        list(APPEND SOURCE common.c fontdata.c)
+    endif()
+
+    # Generate the per-target version resource file in two passes:
+    # 1. Configure-time generation to replace the values with generator expressions;
+    # 2. Generation-time by overwriting the file with the resolved expressions.
+    configure_file(bootvid.rc ${CMAKE_CURRENT_BINARY_DIR}/${_target}.rc)
+    file(GENERATE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${_target}.rc
+                   INPUT ${CMAKE_CURRENT_BINARY_DIR}/${_target}.rc) # TARGET ${_target}
+
+    # Create the actual target
+    add_library(${_target} MODULE
+        ${SOURCE}
+        ${CMAKE_CURRENT_BINARY_DIR}/${_target}.rc
+        ${CMAKE_CURRENT_BINARY_DIR}/${_target}.def)
+    add_pch(${_target} precomp.h "")
+    target_compile_definitions(${_target} PRIVATE ${COMPILE_DEFINITIONS})
+
+    set_module_type(${_target} kerneldll ENTRYPOINT 0)
+    add_importlibs(${_target} ntoskrnl hal)
+    add_dependencies(${_target} psdk)
+
+    if(NOT _bviddata_NAME_ON_CD)
+        set(_bviddata_NAME_ON_CD "$<TARGET_FILE_NAME:${_target}>")
+    endif()
+    add_cd_file(TARGET ${_target} DESTINATION reactos/system32 NO_CAB NAME_ON_CD ${_bviddata_NAME_ON_CD} FOR all)
+endfunction()
+
+if(ARCH STREQUAL "amd64")
+    add_bootvid(bootvid i386/pc/vgabvid.cmake)
+elseif(ARCH STREQUAL "arm")
+    add_bootvid(bootvid arm/armbvid.cmake)
+endif()
+add_bootvid(lfbbvid framebuf/lfbbvid.cmake)

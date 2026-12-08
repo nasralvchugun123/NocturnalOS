@@ -1,0 +1,42 @@
+; PROJECT:     NocturnalOS
+; LICENSE:     GNU GPL 2.0+
+; FILE:        drivers/hid/ELAN1203/ELAN12303.inf
+; PURPOSE:     Installation file for ELAN1203 HID over I2C driver
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %ProviderName%
+DriverVer   = 10/27/2026,1.0.0.0
+CatalogFile = elan_i2c.cat
+
+[Manufacturer]
+%ManufacturerName% = ELAN, NTx86, NTamd64
+
+[ELAN.NTx86]
+%ELAN1203.DeviceDesc% = ELAN1203_Inst, ACPI\ELAN1203
+%ELAN1203.DeviceDesc% = ELAN1203_Inst, ACPI\VEN_ELAN&DEV_1203
+
+[ELAN.NTamd64]
+%ELAN1203.DeviceDesc% = ELAN1203_Inst, ACPI\ELAN1203
+%ELAN1203.DeviceDesc% = ELAN1203_Inst, ACPI\VEN_ELAN&DEV_1203
+
+[ELAN1203_Inst.NT]
+Include = hidclass.inf
+Needs   = HIDClass.NT
+
+[ELAN1203_Inst.NT.Services]
+Include = hidclass.inf
+Needs   = HIDClass.NT.Services
+
+[ELAN1203_Inst.NT.HW]
+AddReg = ELAN1203_Inst.NT.HW.AddReg
+
+[ELAN1203_Inst.NT.HW.AddReg]
+HKR,, "Flags", 0x00010001, 0x00000030  ; ConfigFlagHidClass
+
+[Strings]
+ProviderName      = "NocturnalOS Project"
+ManufacturerName  = "ELAN Microelectronics"
+ELAN1203.DeviceDesc = "ASUS Precision Touchpad (ELAN1203 HID over I2C)"

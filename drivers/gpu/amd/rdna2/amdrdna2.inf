@@ -1,0 +1,55 @@
+; AMDRDNA2.INF
+
+; Installation file for the AMD Radeon 610M (Mendocino, RDNA2): microcode
+; through the PSP, SDMA0 under the GPU scheduler of dxgkrnl and on the present
+; of the compositor, scaled modes on the panel for gopdevice. The display
+; stays on the frame buffer of the firmware.
+;
+; Parameters (HKLM\System\CurrentControlSet\Services\amdrdna2\Parameters):
+;   EnableEngines   REG_DWORD  1 (default): PSP microcode and SDMA0
+;   EnableAccel     REG_DWORD  1 (default): SDMA0 puts the frames on the screen
+;   EnableModes     REG_DWORD  0 (default): 1 = smaller modes through the DCN scaler
+;   DisabledStages  REG_DWORD  set by the driver: a bit per stage that hung
+;                              (1 GFXHUB, 2 PSP, 3 SDMA, 4 mode set); 0 retries
+; Log: %SystemRoot%\amdrdna2.log
+
+[Version]
+Signature  = "$Windows NT$"
+LayoutFile = layout.inf
+Class      = System
+ClassGUID  = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider   = %NocturnalOS%
+DriverVer  = 11/20/2026,0.01.0.0
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[Manufacturer]
+%AmdMfg% = AmdMfg
+
+[AmdMfg]
+%Rdna2.610M.DeviceDesc% = Rdna2Install,PCI\VEN_1002&DEV_1506
+
+;------------------------------ AMD RDNA2 DRIVER ------------------------------
+
+[Rdna2Install.NT]
+CopyFiles = Rdna2CopyFiles.NT
+
+[Rdna2CopyFiles.NT]
+amdrdna2.sys
+
+[Rdna2Install.NT.Services]
+AddService = amdrdna2, 0x00000002, Rdna2ServiceInstall
+
+[Rdna2ServiceInstall]
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\amdrdna2.sys
+
+;---------------------------------- STRINGS ----------------------------------
+
+[Strings]
+NocturnalOS = "NocturnalOS"
+AmdMfg = "AMD"
+Rdna2.610M.DeviceDesc = "AMD Radeon 610M (RDNA2)"

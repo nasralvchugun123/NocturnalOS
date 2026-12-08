@@ -1,0 +1,8 @@
+@ stdcall UxeConnect(long)
+@ stdcall UxeGetStatus(ptr)
+@ stdcall UxeEnumThemes(ptr long ptr)
+@ stdcall UxeGetThemeInfo(wstr ptr)
+@ stdcall UxeApplyTheme(wstr)
+@ stdcall UxeRestoreStock()
+@ stdcall UxeRefresh()
+@ stdcall UxeGetChangeMessage()

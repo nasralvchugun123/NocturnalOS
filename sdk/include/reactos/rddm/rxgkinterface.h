@@ -1,0 +1,564 @@
+/*
+ * PROJECT:     ReactOS Display Driver Model
+ * LICENSE:     MIT (https://spdx.org/licenses/MIT)
+ * PURPOSE:     Dxgkrnl callbacks header
+ * COPYRIGHT:   Copyright 2023 Justin Miller <justin.miller@reactos.org>
+ */
+
+#pragma once
+
+#include <d3dkmddi.h>
+
+/*
+ * Every structure in here is shared across two or more modules and doesn't currently
+ * match a single Windows version/update.
+ *
+ * These structures DO have variants in Windows, I just would like to track what
+ * we don't match 1:1 yet. Or haven't bother attempting to do so.
+ */
+
+/* REACTOS_WIN32K_DXGKRNL_INTERFACE function Pointers: */
+
+typedef
+NTSTATUS
+DXGADAPTER_CREATEALLOCATION(_Inout_ D3DKMT_CREATEALLOCATION* unnamedParam1);
+
+typedef DXGADAPTER_CREATEALLOCATION *PDXGADAPTER_CREATEALLOCATION;
+
+typedef
+NTSTATUS
+DXGADAPTER_CHECKMONITORPOWERSTATE(_In_ const D3DKMT_CHECKMONITORPOWERSTATE* unnamedParam1);
+
+typedef DXGADAPTER_CHECKMONITORPOWERSTATE *PDXGADAPTER_CHECKMONITORPOWERSTATE;
+
+typedef
+NTSTATUS
+DXGADAPTER_CHECKOCCLUSION(_In_ const D3DKMT_CHECKOCCLUSION* unnamedParam1);
+
+typedef DXGADAPTER_CHECKOCCLUSION *PDXGADAPTER_CHECKOCCLUSION;
+
+typedef
+NTSTATUS
+DXGADAPTER_CLOSEADAPTER(_In_ const D3DKMT_CLOSEADAPTER* unnamedParam1);
+
+typedef DXGADAPTER_CLOSEADAPTER *PDXGADAPTER_CLOSEADAPTER;
+
+typedef
+NTSTATUS
+DXGADAPTER_CREATECONTEXT(_Inout_ const D3DKMT_CREATECONTEXT* unnamedParam1);
+
+typedef DXGADAPTER_CREATECONTEXT *PDXGADAPTER_CREATECONTEXT;
+
+typedef
+NTSTATUS
+DXGADAPTER_CREATEDEVICE(_Inout_ const D3DKMT_CREATEDEVICE* unnamedParam1);
+
+typedef DXGADAPTER_CREATEDEVICE *PDXGADAPTER_CREATEDEVICE;
+
+typedef
+NTSTATUS
+DXGADAPTER_CREATEOVERLAY(_Inout_ const D3DKMT_CREATEOVERLAY* unnamedParam1);
+
+typedef DXGADAPTER_CREATEOVERLAY *PDXGADAPTER_CREATEOVERLAY;
+
+typedef
+NTSTATUS
+DXGADAPTER_CREATESYNCHRONIZATIONOBJECT(_Inout_ const D3DKMT_CREATESYNCHRONIZATIONOBJECT* unnamedParam1);
+
+typedef DXGADAPTER_CREATESYNCHRONIZATIONOBJECT *PDXGADAPTER_CREATESYNCHRONIZATIONOBJECT;
+
+typedef
+NTSTATUS
+DXGADAPTER_DESTROYALLOCATION(_In_ const D3DKMT_DESTROYALLOCATION* unnamedParam1);
+
+typedef DXGADAPTER_DESTROYALLOCATION *PDXGADAPTER_DESTROYALLOCATION;
+
+typedef
+NTSTATUS
+DXGADAPTER_DESTROYCONTEXT(_In_ const D3DKMT_DESTROYCONTEXT* unnamedParam1);
+
+typedef DXGADAPTER_DESTROYCONTEXT *PDXGADAPTER_DESTROYCONTEXT;
+
+typedef
+NTSTATUS
+DXGADAPTER_DESTROYDEVICE(_In_ const D3DKMT_DESTROYDEVICE* unnamedParam1);
+
+typedef DXGADAPTER_DESTROYDEVICE *PDXGADAPTER_DESTROYDEVICE;
+
+typedef
+NTSTATUS
+DXGADAPTER_DESTROYOVERLAY(_In_ const D3DKMT_DESTROYOVERLAY* unnamedParam1);
+
+typedef DXGADAPTER_DESTROYOVERLAY *PDXGADAPTER_DESTROYOVERLAY;
+
+typedef
+NTSTATUS
+DXGADAPTER_DESTROYSYNCHRONIZATIONOBJECT(_In_ const D3DKMT_DESTROYSYNCHRONIZATIONOBJECT* unnamedParam1);
+
+typedef DXGADAPTER_DESTROYSYNCHRONIZATIONOBJECT *PDXGADAPTER_DESTROYSYNCHRONIZATIONOBJECT;
+
+typedef
+NTSTATUS
+DXGADAPTER_ESCAPE(_In_ const D3DKMT_ESCAPE* unnamedParam1);
+
+typedef DXGADAPTER_ESCAPE *PDXGADAPTER_ESCAPE;
+
+typedef
+NTSTATUS
+DXGADAPTER_FLIPOVERLAY(_In_ const D3DKMT_FLIPOVERLAY* unnamedParam1);
+
+typedef DXGADAPTER_FLIPOVERLAY *PDXGADAPTER_FLIPOVERLAY;
+
+typedef
+NTSTATUS
+DXGADAPTER_GETCONTEXTSCHEDULINGPRIORITY(_Inout_ const D3DKMT_GETCONTEXTSCHEDULINGPRIORITY* unnamedParam1);
+
+typedef DXGADAPTER_GETCONTEXTSCHEDULINGPRIORITY *PDXGADAPTER_GETCONTEXTSCHEDULINGPRIORITY;
+
+typedef
+NTSTATUS
+DXGADAPTER_GETDEVICESTATE(_Inout_ D3DKMT_GETDEVICESTATE* unnamedParam1);
+
+typedef DXGADAPTER_GETDEVICESTATE *PDXGADAPTER_GETDEVICESTATE;
+
+typedef
+NTSTATUS
+DXGADAPTER_GETDISPLAYMODELIST(_Inout_ D3DKMT_GETDISPLAYMODELIST* unnamedParam1);
+
+typedef DXGADAPTER_GETDISPLAYMODELIST *PDXGADAPTER_GETDISPLAYMODELIST;
+
+typedef
+NTSTATUS
+DXGADAPTER_GETMULTISAMPLEMETHODLIST(_Inout_ D3DKMT_GETMULTISAMPLEMETHODLIST* unnamedParam1);
+
+typedef DXGADAPTER_GETMULTISAMPLEMETHODLIST *PDXGADAPTER_GETMULTISAMPLEMETHODLIST;
+
+typedef
+NTSTATUS
+DXGADAPTER_GETRUNTIMEDATA(_Inout_ const D3DKMT_GETRUNTIMEDATA* unnamedParam1);
+
+typedef DXGADAPTER_GETRUNTIMEDATA *PDXGADAPTER_GETRUNTIMEDATA;
+
+typedef
+NTSTATUS
+DXGADAPTER_GETSCANLINE(_Inout_ D3DKMT_GETSCANLINE* unnamedParam1);
+
+typedef DXGADAPTER_GETSCANLINE *PDXGADAPTER_GETSCANLINE;
+
+typedef
+NTSTATUS
+DXGADAPTER_SIGNALSYNCHRONIZATIONOBJECT(_In_ const D3DKMT_SIGNALSYNCHRONIZATIONOBJECT* unnamedParam1);
+
+typedef DXGADAPTER_SIGNALSYNCHRONIZATIONOBJECT *PDXGADAPTER_SIGNALSYNCHRONIZATIONOBJECT;
+
+typedef
+NTSTATUS
+DXGADAPTER_WAITFORVERTICALBLANKEVENT(_In_ const D3DKMT_WAITFORVERTICALBLANKEVENT* unnamedParam1);
+
+typedef DXGADAPTER_WAITFORVERTICALBLANKEVENT *PDXGADAPTER_WAITFORVERTICALBLANKEVENT;
+
+typedef
+NTSTATUS
+DXGADAPTER_WAITFORSYNCHRONIZATIONOBJECT(_In_ const D3DKMT_WAITFORSYNCHRONIZATIONOBJECT* unnamedParam1);
+
+typedef DXGADAPTER_WAITFORSYNCHRONIZATIONOBJECT *PDXGADAPTER_WAITFORSYNCHRONIZATIONOBJECT;
+
+typedef
+NTSTATUS
+DXGADAPTER_SETVIDPNSOURCEOWNER(_In_ const D3DKMT_SETVIDPNSOURCEOWNER* unnamedParam1);
+
+typedef DXGADAPTER_SETVIDPNSOURCEOWNER *PDXGADAPTER_SETVIDPNSOURCEOWNER;
+
+typedef
+NTSTATUS
+DXGADAPTER_WAITFORIDLE(_In_ const D3DKMT_WAITFORIDLE* unnamedParam1);
+
+typedef DXGADAPTER_WAITFORIDLE *PDXGADAPTER_WAITFORIDLE;
+
+typedef
+NTSTATUS
+DXGADAPTER_UPDATEOVERLAY(_In_ const D3DKMT_UPDATEOVERLAY* unnamedParam1);
+
+typedef DXGADAPTER_UPDATEOVERLAY *PDXGADAPTER_UPDATEOVERLAY;
+
+typedef
+NTSTATUS
+DXGADAPTER_SETQUEUEDLIMIT(_In_ const D3DKMT_SETQUEUEDLIMIT* unnamedParam1);
+
+typedef DXGADAPTER_SETQUEUEDLIMIT *PDXGADAPTER_SETQUEUEDLIMIT;
+
+typedef
+NTSTATUS
+DXGADAPTER_SETGAMMARAMP(_In_ const D3DKMT_SETGAMMARAMP* unnamedParam1);
+
+typedef DXGADAPTER_SETGAMMARAMP *PDXGADAPTER_SETGAMMARAMP;
+
+typedef
+NTSTATUS
+DXGADAPTER_SETDISPLAYMODE(_In_ const D3DKMT_SETDISPLAYMODE* unnamedParam1);
+
+typedef DXGADAPTER_SETDISPLAYMODE *PDXGADAPTER_SETDISPLAYMODE;
+
+typedef
+NTSTATUS
+DXGADAPTER_SETDISPLAYPRIVATEDRIVERFORMAT(_In_ const D3DKMT_SETDISPLAYPRIVATEDRIVERFORMAT* unnamedParam1);
+
+typedef DXGADAPTER_SETDISPLAYPRIVATEDRIVERFORMAT *PDXGADAPTER_SETDISPLAYPRIVATEDRIVERFORMAT;
+
+
+typedef
+NTSTATUS
+DXGADAPTER_SETGAMMARAMP(_In_ const D3DKMT_SETGAMMARAMP* unnamedParam1);
+
+typedef DXGADAPTER_SETGAMMARAMP *PDXGADAPTER_SETGAMMARAMP;
+
+typedef
+NTSTATUS
+DXGADAPTER_SETQUEUEDLIMIT(_In_ const D3DKMT_SETQUEUEDLIMIT* unnamedParam1);
+
+typedef DXGADAPTER_SETQUEUEDLIMIT *PDXGADAPTER_SETQUEUEDLIMIT;
+
+typedef
+NTSTATUS
+DXGADAPTER_SETVIDPNSOURCEOWNER(_In_ const D3DKMT_SETVIDPNSOURCEOWNER* unnamedParam1);
+
+typedef DXGADAPTER_SETVIDPNSOURCEOWNER *PDXGADAPTER_SETVIDPNSOURCEOWNER;
+
+typedef
+NTSTATUS
+DXGADAPTER_UNLOCK(_In_ const D3DKMT_UNLOCK* unnamedParam1);
+
+typedef DXGADAPTER_UNLOCK *PDXGADAPTER_UNLOCK;
+
+typedef
+NTSTATUS
+DXGADAPTER_UPDATEOVERLAY(_In_ const D3DKMT_UPDATEOVERLAY* unnamedParam1);
+
+typedef DXGADAPTER_UPDATEOVERLAY *PDXGADAPTER_UPDATEOVERLAY;
+
+typedef
+NTSTATUS
+DXGADAPTER_WAITFORIDLE(_In_ const D3DKMT_WAITFORIDLE* unnamedParam1);
+
+typedef DXGADAPTER_WAITFORIDLE *PDXGADAPTER_WAITFORIDLE;
+
+typedef
+NTSTATUS
+DXGADAPTER_WAITFORSYNCHRONIZATIONOBJECT(_In_ const D3DKMT_WAITFORSYNCHRONIZATIONOBJECT* unnamedParam1);
+
+typedef DXGADAPTER_WAITFORSYNCHRONIZATIONOBJECT *PDXGADAPTER_WAITFORSYNCHRONIZATIONOBJECT;
+
+typedef
+NTSTATUS
+DXGADAPTER_WAITFORVERTICALBLANKEVENT(_In_ const D3DKMT_WAITFORVERTICALBLANKEVENT* unnamedParam1);
+
+typedef DXGADAPTER_WAITFORVERTICALBLANKEVENT *PDXGADAPTER_WAITFORVERTICALBLANKEVENT;
+
+typedef
+NTSTATUS
+DXGADAPTER_SIGNALSYNCHRONIZATIONOBJECT(_In_ const D3DKMT_SIGNALSYNCHRONIZATIONOBJECT* unnamedParam1);
+
+typedef DXGADAPTER_SIGNALSYNCHRONIZATIONOBJECT *PDXGADAPTER_SIGNALSYNCHRONIZATIONOBJECT;
+
+typedef
+NTSTATUS
+DXGADAPTER_QUERYRESOURCEINFO(_Inout_ D3DKMT_QUERYRESOURCEINFO* unnamedParam1);
+
+typedef DXGADAPTER_QUERYRESOURCEINFO *PDXGADAPTER_QUERYRESOURCEINFO;
+
+typedef
+NTSTATUS
+DXGADAPTER_GETPRESENTHISTORY(_Inout_ D3DKMT_GETPRESENTHISTORY* unnamedParam1);
+
+typedef DXGADAPTER_GETPRESENTHISTORY *PDXGADAPTER_GETPRESENTHISTORY;
+
+typedef
+NTSTATUS
+DXGADAPTER_SETALLOCATIONPRIORITY(_In_ const D3DKMT_SETALLOCATIONPRIORITY* unnamedParam1);
+
+typedef DXGADAPTER_SETALLOCATIONPRIORITY *PDXGADAPTER_SETALLOCATIONPRIORITY;
+
+typedef
+NTSTATUS
+DXGADAPTER_INVALIDATEACTIVEVIDPN(_In_ const D3DKMT_INVALIDATEACTIVEVIDPN* unnamedParam1);
+
+typedef DXGADAPTER_INVALIDATEACTIVEVIDPN *PDXGADAPTER_INVALIDATEACTIVEVIDPN;
+
+typedef
+NTSTATUS
+DXGADAPTER_GETSHAREDPRIMARYHANDLE(_In_ D3DKMT_GETSHAREDPRIMARYHANDLE* unnamedParam1);
+
+typedef DXGADAPTER_GETSHAREDPRIMARYHANDLE *PDXGADAPTER_GETSHAREDPRIMARYHANDLE;
+
+typedef
+NTSTATUS
+DXGADAPTER_LOCK(_In_ D3DKMT_LOCK* unnamedParam1);
+
+typedef DXGADAPTER_LOCK *PDXGADAPTER_LOCK;
+
+typedef
+NTSTATUS
+DXGADAPTER_POLLDISPLAYCHILDREN(_In_ const D3DKMT_POLLDISPLAYCHILDREN* unnamedParam1);
+
+typedef DXGADAPTER_POLLDISPLAYCHILDREN *PDXGADAPTER_POLLDISPLAYCHILDREN;
+
+typedef
+NTSTATUS
+DXGADAPTER_OPENRESOURCE(_Inout_ D3DKMT_OPENRESOURCE* unnamedParam1);
+
+typedef DXGADAPTER_OPENRESOURCE *PDXGADAPTER_OPENRESOURCE;
+
+typedef
+NTSTATUS
+DXGADAPTER_PRESENT(_In_ D3DKMT_PRESENT* unnamedParam1);
+
+typedef DXGADAPTER_PRESENT *PDXGADAPTER_PRESENT;
+
+typedef
+NTSTATUS
+DXGADAPTER_QUERYADAPTERINFO(_Inout_ const D3DKMT_QUERYADAPTERINFO* unnamedParam1);
+
+typedef DXGADAPTER_QUERYADAPTERINFO *PDXGADAPTER_QUERYADAPTERINFO;
+
+typedef
+NTSTATUS
+DXGADAPTER_QUERYALLOCATIONRESIDENCY(_In_ const D3DKMT_QUERYALLOCATIONRESIDENCY* unnamedParam1);
+
+typedef DXGADAPTER_QUERYALLOCATIONRESIDENCY *PDXGADAPTER_QUERYALLOCATIONRESIDENCY;
+
+typedef
+NTSTATUS
+DXGADAPTER_QUERYSTATISTICS(_Inout_ const D3DKMT_QUERYSTATISTICS* unnamedParam1);
+
+typedef DXGADAPTER_QUERYSTATISTICS *PDXGADAPTER_QUERYSTATISTICS;
+
+typedef
+NTSTATUS
+DXGADAPTER_RELEASEPROCESSVIDPNSOURCEOWNERS(_In_ HANDLE unnamedParam1);
+
+typedef DXGADAPTER_RELEASEPROCESSVIDPNSOURCEOWNERS *PDXGADAPTER_RELEASEPROCESSVIDPNSOURCEOWNERS;
+
+typedef
+NTSTATUS
+DXGADAPTER_RENDER(_In_ D3DKMT_RENDER* unnamedParam1);
+
+typedef DXGADAPTER_RENDER *PDXGADAPTER_RENDER;
+
+typedef
+NTSTATUS
+DXGADAPTER_SETCONTEXTSCHEDULINGPRIORITY(_In_ const D3DKMT_SETCONTEXTSCHEDULINGPRIORITY* unnamedParam1);
+
+typedef DXGADAPTER_SETCONTEXTSCHEDULINGPRIORITY *PDXGADAPTER_SETCONTEXTSCHEDULINGPRIORITY;
+
+/*
+ * This structure is the callbacks list that exist between DXGKNRL and Win32k.
+ * This private interface is undocumented and changes with every Windows update
+ * that remotely touches WDDM.
+ *
+ * Reversing this isn't possible until we can throw our DxgKrnl into vista or above at runtime.
+ * But this cannot happen without us first supporting watchdog.
+ */
+typedef struct _REACTOS_WIN32K_DXGKRNL_INTERFACE
+{
+    PDXGADAPTER_PRESENT RxgkIntPfnPresent;
+    PDXGADAPTER_QUERYADAPTERINFO RxgkIntPfnQueryAdapterInfo;
+    PDXGADAPTER_QUERYALLOCATIONRESIDENCY RxgkIntPfnQueryAllocationResidency;
+    PDXGADAPTER_QUERYSTATISTICS RxgkIntPfnQueryStatistics;
+    PDXGADAPTER_RELEASEPROCESSVIDPNSOURCEOWNERS RxgkIntPfnReleaseProcessVidPnSourceOwners;
+    PDXGADAPTER_RENDER RxgkIntPfnRender;
+    PDXGADAPTER_SETCONTEXTSCHEDULINGPRIORITY RxgkIntPfnSetContextSchedulingPriority;
+    PDXGADAPTER_OPENRESOURCE RxgkIntPfnOpenResource;
+    PDXGADAPTER_POLLDISPLAYCHILDREN RxgkIntPfnPollDisplayChildren;
+    PDXGADAPTER_LOCK RxgkIntPfnLock;
+    PDXGADAPTER_GETSHAREDPRIMARYHANDLE RxgkIntPfnGetSharedPrimaryHandle;
+    PDXGADAPTER_INVALIDATEACTIVEVIDPN RxgkIntPfnInvalidateActiveVidPn;
+    PDXGADAPTER_SETALLOCATIONPRIORITY RxgkIntPfnSetAllocationPriority;
+    PDXGADAPTER_GETPRESENTHISTORY RxgkIntPfnGetPresentHistory;
+    PDXGADAPTER_QUERYRESOURCEINFO RxgkIntPfnQueryResourceInfo;
+    PDXGADAPTER_CREATEALLOCATION RxgkIntPfnCreateAllocation;
+    PDXGADAPTER_CHECKMONITORPOWERSTATE RxgkIntPfnCheckMonitorPowerState;
+    PDXGADAPTER_CHECKOCCLUSION RxgkIntPfnCheckOcclusion;
+    PDXGADAPTER_CLOSEADAPTER RxgkIntPfnCloseAdapter;
+    PDXGADAPTER_CREATECONTEXT RxgkIntPfnCreateContext;
+    PDXGADAPTER_CREATEDEVICE RxgkIntPfnCreateDevice;
+    PDXGADAPTER_CREATEOVERLAY RxgkIntPfnCreateOverlay;
+    PDXGADAPTER_CREATESYNCHRONIZATIONOBJECT RxgkIntPfnCreateSynchronizationObject;
+    PDXGADAPTER_DESTROYCONTEXT RxgkIntPfnDestroyContext;
+    PDXGADAPTER_DESTROYDEVICE RxgkIntPfnDestroyDevice;
+    PDXGADAPTER_DESTROYOVERLAY RxgkIntPfnDestroyOverlay;
+    PDXGADAPTER_DESTROYSYNCHRONIZATIONOBJECT RxgkIntPfnDestroySynchronizationObject;
+    PDXGADAPTER_ESCAPE RxgkIntPfnEscape;
+    PDXGADAPTER_DESTROYALLOCATION RxgkIntPfnDestroyAllocation;
+    PDXGADAPTER_FLIPOVERLAY RxgkIntPfnFlipOverlay;
+    PDXGADAPTER_GETCONTEXTSCHEDULINGPRIORITY RxgkIntPfnGetContextSchedulingPriority;
+    PDXGADAPTER_GETDEVICESTATE RxgkIntPfnGetDeviceState;
+    PDXGADAPTER_GETDISPLAYMODELIST RxgkIntPfnGetDisplayModeList;
+    PDXGADAPTER_GETMULTISAMPLEMETHODLIST RxgkIntPfnGetMultisampleMethodList;
+    PDXGADAPTER_GETRUNTIMEDATA RxgkIntPfnGetRuntimeData;
+    PDXGADAPTER_GETSCANLINE RxgkIntPfnGetScanLine;
+    PDXGADAPTER_SIGNALSYNCHRONIZATIONOBJECT RxgkIntPfnSignalSynchronizationObject;
+    PDXGADAPTER_WAITFORVERTICALBLANKEVENT RxgkIntPfnWaitForVerticalBlankEvent;
+    PDXGADAPTER_WAITFORSYNCHRONIZATIONOBJECT RxgkIntPfnWaitForSynchronizationObject;
+    PDXGADAPTER_SETVIDPNSOURCEOWNER RxgkIntPfnSetVidPnSourceOwner;
+    PDXGADAPTER_WAITFORIDLE RxgkIntPfnWaitForIdle;
+    PDXGADAPTER_UPDATEOVERLAY RxgkIntPfnUpdateOverlay;
+    PDXGADAPTER_SETQUEUEDLIMIT RxgkIntPfnSetQueuedLimit;
+    PDXGADAPTER_SETGAMMARAMP RxgkIntPfnSetGammaRamp;
+    PDXGADAPTER_SETDISPLAYMODE RxgkIntPfnSetDisplayMode;
+    PDXGADAPTER_SETDISPLAYPRIVATEDRIVERFORMAT RxgkIntPfnSetDisplayPrivateDriverFormat;
+    PDXGADAPTER_UNLOCK RxgkIntPfnUnlock;
+} REACTOS_WIN32K_DXGKRNL_INTERFACE, *PREACTOS_WIN32K_DXGKRNL_INTERFACE;
+
+/*
+ * NocturnalOS: the private win32k <-> dxgkrnl link.
+ *
+ * win32k opens \Device\DxgKrnl and sends IOCTL_RXGK_WIN32K_INTERFACE as an
+ * internal device control with a RXGK_INTERFACE_EXCHANGE. It hands over the
+ * functions dxgkrnl may call back (Win32k) and receives the D3DKMT thunks
+ * (D3dkmt) plus the kernel only services (Kernel).
+ */
+
+#define RXGK_DEVICE_NAME                L"\\Device\\DxgKrnl"
+#define RXGK_SERVICE_PATH               L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\DXGKrnl"
+#define RXGK_INTERFACE_VERSION          0x00010001
+
+#define IOCTL_RXGK_WIN32K_INTERFACE \
+    CTL_CODE(FILE_DEVICE_VIDEO, 0x8F0, METHOD_NEITHER, FILE_ANY_ACCESS)
+
+/* The one display mode of a VidPn source, as win32k drives it */
+typedef struct _RXGK_DISPLAY_MODE
+{
+    ULONG Width;
+    ULONG Height;
+    ULONG RefreshHz;
+    ULONG BitsPerPixel;
+    D3DDDIFORMAT Format;
+} RXGK_DISPLAY_MODE, *PRXGK_DISPLAY_MODE;
+
+/* One software blt of a system memory allocation into a window or the screen */
+typedef struct _RXGK_PRESENT_BLT
+{
+    HWND hWindow;               /* NULL: the screen */
+    PVOID Bits;                 /* kernel view of the source allocation */
+    ULONG Width;
+    ULONG Height;
+    LONG Pitch;
+    D3DDDIFORMAT Format;
+    RECT SrcRect;
+    RECT DstRect;               /* client coordinates of hWindow */
+    ULONG SubRectCount;
+    const RECT *SubRects;       /* captured, relative to SrcRect's surface */
+} RXGK_PRESENT_BLT, *PRXGK_PRESENT_BLT;
+
+/* win32k -> dxgkrnl callbacks */
+typedef struct _RXGK_WIN32K_CALLBACKS
+{
+    ULONG Size;
+    ULONG Version;
+    NTSTATUS (NTAPI *PresentBlt)(_In_ const RXGK_PRESENT_BLT *Blt);
+    NTSTATUS (NTAPI *GetDisplayMode)(_In_ ULONG VidPnSourceId, _Out_ PRXGK_DISPLAY_MODE Mode);
+} RXGK_WIN32K_CALLBACKS, *PRXGK_WIN32K_CALLBACKS;
+
+/* Frame statistics of a VidPn source */
+typedef struct _RXGK_FRAME_STATS
+{
+    ULONGLONG VBlankCount;
+    ULONGLONG PresentCount;
+    ULONGLONG ComposeCount;
+    ULONGLONG PixelsPresented;
+    LARGE_INTEGER LastVBlankQpc;
+    ULONG RefreshHz;
+} RXGK_FRAME_STATS, *PRXGK_FRAME_STATS;
+
+/*
+ * The primary as the compositor of win32k keeps it: a system memory shadow
+ * buffer that gets copied onto the scan out (the frame buffer the display
+ * miniport mapped) rectangle by rectangle at every vertical blank. A hardware
+ * driver with a copy engine can do that copy (PresentBlt): both surfaces are
+ * the same size, 32 bits per pixel, top down.
+ */
+typedef struct _RXGK_PRIMARY_DESC
+{
+    ULONG Size;                 /* sizeof(RXGK_PRIMARY_DESC) */
+    ULONG Width;
+    ULONG Height;
+    ULONG BitsPerPixel;         /* 32 */
+    PVOID FrontBits;            /* kernel view of the first scan line of the scan out */
+    LONG FrontPitch;            /* bytes, > 0 */
+    PVOID ShadowBits;           /* kernel view of the first scan line of the shadow buffer */
+    LONG ShadowPitch;           /* bytes, > 0 */
+} RXGK_PRIMARY_DESC, *PRXGK_PRIMARY_DESC;
+
+/* dxgkrnl -> win32k kernel only services */
+typedef struct _RXGK_KERNEL_INTERFACE
+{
+    ULONG Size;
+    ULONG Version;
+    /* The display mode changed (or was set for the first time) */
+    NTSTATUS (NTAPI *SetDisplayMode)(_In_ ULONG VidPnSourceId, _In_ const RXGK_DISPLAY_MODE *Mode);
+    /* Blocks until the next vertical blank of the source, at most TimeoutMs */
+    NTSTATUS (NTAPI *WaitForVBlank)(_In_ ULONG VidPnSourceId, _In_ ULONG TimeoutMs);
+    /* The compositor put a frame on the source */
+    VOID (NTAPI *NotifyCompose)(_In_ ULONG VidPnSourceId, _In_ ULONGLONG Pixels);
+    VOID (NTAPI *QueryFrameStats)(_In_ ULONG VidPnSourceId, _Out_ PRXGK_FRAME_STATS Stats);
+    /* Opens the adapter that drives the source, for NtGdiDdDDIOpenAdapterFrom* */
+    NTSTATUS (NTAPI *OpenAdapter)(_In_ ULONG VidPnSourceId, _Out_ D3DKMT_HANDLE *phAdapter, _Out_ LUID *pLuid);
+    /* A process went away: drop everything it left open */
+    VOID (NTAPI *ProcessCleanup)(_In_ PVOID Process);
+
+    /*
+     * The copy engine of a hardware driver for the present, when one offers
+     * it. One caller at a time (the present path of win32k).
+     *
+     * AccelQuery           any IRQL <= DISPATCH_LEVEL: 0 if there is nothing
+     *                      to accelerate with, else the generation of the
+     *                      accelerator. It changes whenever the accelerator
+     *                      comes or goes; a binding is only good for its own.
+     * AccelBindPrimary     PASSIVE_LEVEL: hands the primary to the accelerator.
+     * AccelPresentBlt      IRQL <= APC_LEVEL: copies the rectangles from the
+     *                      shadow buffer to the scan out, returns once the
+     *                      engine is done. A failure leaves them to the caller.
+     *                      STATUS_DEVICE_REMOVED: the binding is gone.
+     * AccelUnbindPrimary   PASSIVE_LEVEL, before the surfaces go away.
+     */
+    ULONG (NTAPI *AccelQuery)(VOID);
+    NTSTATUS (NTAPI *AccelBindPrimary)(_In_ const RXGK_PRIMARY_DESC *Desc, _Out_ PULONG Generation);
+    NTSTATUS (NTAPI *AccelPresentBlt)(_In_ ULONG Generation, _In_ ULONG Count, _In_reads_(Count) const RECTL *Rects);
+    VOID (NTAPI *AccelUnbindPrimary)(_In_ ULONG Generation);
+} RXGK_KERNEL_INTERFACE, *PRXGK_KERNEL_INTERFACE;
+
+typedef struct _RXGK_INTERFACE_EXCHANGE
+{
+    RXGK_WIN32K_CALLBACKS Win32k;               /* in */
+    REACTOS_WIN32K_DXGKRNL_INTERFACE D3dkmt;    /* out */
+    RXGK_KERNEL_INTERFACE Kernel;               /* out */
+} RXGK_INTERFACE_EXCHANGE, *PRXGK_INTERFACE_EXCHANGE;
+
+/*
+ * Private driver data of the software adapter, what a client passes in
+ * D3DDDI_ALLOCATIONINFO::pPrivateDriverData to D3DKMTCreateAllocation.
+ */
+#define RXGK_SWALLOC_MAGIC              0x4B475852  /* 'RXGK' */
+
+typedef struct _RXGK_SWALLOC_INFO
+{
+    ULONG Magic;
+    ULONG Width;
+    ULONG Height;
+    D3DDDIFORMAT Format;        /* D3DDDIFMT_X8R8G8B8 or D3DDDIFMT_A8R8G8B8 */
+    ULONG Pitch;                /* out */
+    ULONG Size;                 /* out */
+} RXGK_SWALLOC_INFO, *PRXGK_SWALLOC_INFO;
+
+/* KMTQAITYPE_UMDRIVERPRIVATE of the software adapter */
+typedef struct _RXGK_SWADAPTER_INFO
+{
+    ULONG Magic;
+    ULONG InterfaceVersion;
+    ULONG Flags;                /* RXGK_SWADAPTER_* */
+    RXGK_DISPLAY_MODE Mode;
+    WCHAR Description[64];
+} RXGK_SWADAPTER_INFO, *PRXGK_SWADAPTER_INFO;
+
+#define RXGK_SWADAPTER_SOFTWARE         0x00000001
+#define RXGK_SWADAPTER_COMPOSITED       0x00000002

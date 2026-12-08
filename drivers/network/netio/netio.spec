@@ -1,0 +1,8 @@
+@ stdcall NmrDeregisterProvider(ptr)
+@ stdcall NmrProviderDetachClientComplete(ptr)
+@ stdcall NmrRegisterProvider(ptr ptr ptr)
+@ stdcall NmrWaitForProviderDeregisterComplete(ptr)
+@ stdcall WskCaptureProviderNPI(ptr long ptr)
+@ stdcall WskDeregister(ptr)
+@ stdcall WskRegister(ptr ptr)
+@ stdcall WskReleaseProviderNPI(ptr)

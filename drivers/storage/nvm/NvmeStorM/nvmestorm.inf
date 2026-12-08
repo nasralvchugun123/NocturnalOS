@@ -1,0 +1,48 @@
+; NocturnalOS NVMeStorm NVMe storage miniport driver
+
+[Version]
+Signature = "$Windows NT$"
+Class = SCSIAdapter
+ClassGuid = {4D36E97B-E325-11CE-BFC1-08002BE10318}
+Provider = %Provider%
+DriverVer = 11/06/2026,1.0.0.0
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[SourceDisksFiles]
+nvmestorm.sys = 1
+
+[Manufacturer]
+%Mfg% = NvmeStorm.Mfg,NTx86,NTamd64
+
+[NvmeStorm.Mfg.NTx86]
+%NvmeDevice% = NvmeStorm_Inst, PCI\CC_010802
+
+[NvmeStorm.Mfg.NTamd64]
+%NvmeDevice% = NvmeStorm_Inst, PCI\CC_010802
+
+[NvmeStorm_Inst]
+CopyFiles = NvmeStorm_Files
+
+[NvmeStorm_Inst.Services]
+AddService = nvmestorm, 0x00000002, NvmeStorm_Service
+
+[NvmeStorm_Files]
+nvmestorm.sys
+
+[NvmeStorm_Service]
+ServiceType = 1
+StartType = 0
+ErrorControl = 1
+ServiceBinary = %12%\nvmestorm.sys
+LoadOrderGroup = "SCSI miniport"
+
+[Strings]
+Provider = "NocturnalOS"
+Mfg = "NocturnalOS"
+DiskName = "NocturnalOS Installation Disk"
+NvmeDevice = "NVM Express Controller"

@@ -1,0 +1,59 @@
+#ifndef XHCI_DIAG_SHARED_H__
+#define XHCI_DIAG_SHARED_H__
+
+#ifdef XHCI_DIAG_USER_MODE
+#include <windows.h>
+#include <winioctl.h>
+#endif
+
+#define XHCI_DIAG_MAX_RECORDS 128
+#define XHCI_DIAG_TEXT_BYTES 224
+#define XHCI_DIAG_IOCTL_GET_LOGS CTL_CODE(FILE_DEVICE_UNKNOWN, 0x880, METHOD_BUFFERED, FILE_READ_DATA)
+#define XHCI_DIAG_USER_PATH L"\\\\.\\NocturnalXhciDiag"
+
+typedef enum _XHCI_DIAG_CATEGORY
+{
+    XHCI_DIAG_CAT_CONTROLLER = 1,
+    XHCI_DIAG_CAT_HARDWARE,
+    XHCI_DIAG_CAT_PORT,
+    XHCI_DIAG_CAT_ENUMERATION,
+    XHCI_DIAG_CAT_COMMAND,
+    XHCI_DIAG_CAT_EVENT,
+    XHCI_DIAG_CAT_TRANSFER,
+    XHCI_DIAG_CAT_PNP,
+    XHCI_DIAG_CAT_MEMORY
+} XHCI_DIAG_CATEGORY;
+
+typedef enum _XHCI_DIAG_LEVEL
+{
+    XHCI_DIAG_LEVEL_TRACE = 0,
+    XHCI_DIAG_LEVEL_INFO = 1,
+    XHCI_DIAG_LEVEL_ERROR = 2
+} XHCI_DIAG_LEVEL;
+
+typedef struct _XHCI_DIAG_RECORD
+{
+    ULONGLONG Sequence;
+    ULONG TickMs;
+    ULONG Category;
+    ULONG Level;
+    ULONG Length;
+    CHAR Text[XHCI_DIAG_TEXT_BYTES];
+} XHCI_DIAG_RECORD, *PXHCI_DIAG_RECORD;
+
+typedef struct _XHCI_DIAG_SNAPSHOT
+{
+    ULONG Count;
+    ULONG Capacity;
+    XHCI_DIAG_RECORD Records[XHCI_DIAG_MAX_RECORDS];
+} XHCI_DIAG_SNAPSHOT, *PXHCI_DIAG_SNAPSHOT;
+
+#ifndef XHCI_DIAG_USER_MODE
+NTSTATUS XhciDiagInitialize(_In_ PDRIVER_OBJECT DriverObject);
+VOID XhciDiagUninitialize(VOID);
+BOOLEAN XhciDiagIsDeviceObject(_In_ PDEVICE_OBJECT DeviceObject);
+NTSTATUS XhciDiagDispatch(_In_ PIRP Irp);
+VOID XhciDiagPrint(_In_ ULONG Category, _In_ ULONG Level, _In_z_ PCSTR Format, ...);
+#endif
+
+#endif

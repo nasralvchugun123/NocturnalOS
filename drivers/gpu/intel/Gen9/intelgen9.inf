@@ -1,0 +1,71 @@
+; INTELGEN9.INF
+
+; Installation file for Intel Gen9 graphics (UHD Graphics 630 family):
+; render and blitter engines under the GPU scheduler of dxgkrnl, the blitter
+; for the present of the compositor. The display stays with the firmware
+; frame buffer (gopdevice / vbe).
+;
+; Parameters (HKLM\System\CurrentControlSet\Services\intelgen9\Parameters):
+;   EnableAccel  REG_DWORD  1 (default): the blitter puts the frames on the screen
+
+[Version]
+Signature  = "$Windows NT$"
+LayoutFile = layout.inf
+Class      = System
+ClassGUID  = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider   = %NocturnalOS%
+DriverVer  = 11/18/2026,0.01.0.0
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[Manufacturer]
+%IntelMfg% = IntelMfg
+
+[IntelMfg]
+; Coffee Lake-S GT2
+%Gen9.UHD630.DeviceDesc%  = Gen9Install,PCI\VEN_8086&DEV_3E91
+%Gen9.UHD630.DeviceDesc%  = Gen9Install,PCI\VEN_8086&DEV_3E92
+%Gen9.UHD630.DeviceDesc%  = Gen9Install,PCI\VEN_8086&DEV_3E98
+%Gen9.UHDP630.DeviceDesc% = Gen9Install,PCI\VEN_8086&DEV_3E96
+%Gen9.UHDP630.DeviceDesc% = Gen9Install,PCI\VEN_8086&DEV_3E9A
+; Coffee Lake-H GT2
+%Gen9.UHD630.DeviceDesc%  = Gen9Install,PCI\VEN_8086&DEV_3E9B
+%Gen9.UHDP630.DeviceDesc% = Gen9Install,PCI\VEN_8086&DEV_3E94
+; Comet Lake GT2
+%Gen9.UHD630.DeviceDesc%  = Gen9Install,PCI\VEN_8086&DEV_9BC5
+%Gen9.UHD630.DeviceDesc%  = Gen9Install,PCI\VEN_8086&DEV_9BC8
+%Gen9.UHD.DeviceDesc%     = Gen9Install,PCI\VEN_8086&DEV_9BC2
+%Gen9.UHD.DeviceDesc%     = Gen9Install,PCI\VEN_8086&DEV_9BC4
+%Gen9.UHDP630.DeviceDesc% = Gen9Install,PCI\VEN_8086&DEV_9BC6
+%Gen9.UHDP630.DeviceDesc% = Gen9Install,PCI\VEN_8086&DEV_9BE6
+%Gen9.UHDP630.DeviceDesc% = Gen9Install,PCI\VEN_8086&DEV_9BF6
+; QEMU's "edu" test device (-device edu): the driver simulates a GT behind it
+%Gen9.Sim.DeviceDesc%     = Gen9Install,PCI\VEN_1234&DEV_11E8
+
+;------------------------------ INTEL GEN9 DRIVER -----------------------------
+
+[Gen9Install.NT]
+CopyFiles = Gen9CopyFiles.NT
+
+[Gen9CopyFiles.NT]
+intelgen9.sys
+
+[Gen9Install.NT.Services]
+AddService = intelgen9, 0x00000002, Gen9ServiceInstall
+
+[Gen9ServiceInstall]
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\intelgen9.sys
+
+;---------------------------------- STRINGS ----------------------------------
+
+[Strings]
+NocturnalOS = "NocturnalOS"
+IntelMfg = "Intel"
+Gen9.UHD630.DeviceDesc = "Intel UHD Graphics 630 (Gen9 engines)"
+Gen9.UHDP630.DeviceDesc = "Intel UHD Graphics P630 (Gen9 engines)"
+Gen9.UHD.DeviceDesc = "Intel UHD Graphics (Gen9 engines)"
+Gen9.Sim.DeviceDesc = "Intel Gen9 GT simulator (QEMU edu device)"

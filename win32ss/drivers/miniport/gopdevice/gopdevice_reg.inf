@@ -1,0 +1,15 @@
+[AddReg]
+HKLM,"SYSTEM\CurrentControlSet\Control\CriticalDeviceDatabase\Root#gopdevice","Service",0x00000000,"gopdevice"
+HKLM,"SYSTEM\CurrentControlSet\Control\CriticalDeviceDatabase\Root#gopdevice","ClassGUID",0x00000000,"{4D36E968-E325-11CE-BFC1-08002BE10318}"
+
+HKLM,"SYSTEM\CurrentControlSet\Services\gopdevice","ErrorControl",0x00010001,0x00000001
+HKLM,"SYSTEM\CurrentControlSet\Services\gopdevice","Group",0x00000000,"Video"
+HKLM,"SYSTEM\CurrentControlSet\Services\gopdevice","ImagePath",0x00020000,"system32\drivers\gopdevice.sys"
+HKLM,"SYSTEM\CurrentControlSet\Services\gopdevice","Start",0x00010001,0x00000000
+HKLM,"SYSTEM\CurrentControlSet\Services\gopdevice","Type",0x00010001,0x00000001
+HKLM,"SYSTEM\CurrentControlSet\Services\gopdevice","DisplayName",0x00000000,"UEFI GOP Display Driver"
+HKLM,"SYSTEM\CurrentControlSet\Services\gopdevice\Video","Service",0x00000000,"gopdevice"
+
+HKLM,"SYSTEM\CurrentControlSet\Services\gopdevice\Device0","Device Description",0x00000000,"UEFI GOP Framebuffer"
+HKLM,"SYSTEM\CurrentControlSet\Services\gopdevice\Device0","InstalledDisplayDrivers",0x00010000,"framebuf"
+HKLM,"SYSTEM\CurrentControlSet\Services\gopdevice\Device0","VgaCompatible",0x00010001,0

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+<assemblyIdentity
+    type="win32"
+    name="NocturnalOS.Setup"
+    version="1.0.0.0"
+    processorArchitecture="*"
+/>
+<description>NocturnalOS Setup</description>
+<!-- Intentionally NO Microsoft.Windows.Common-Controls 6.0 dependency:
+     NocturnalOS Setup runs on comctl32 5.x, which works on both x86 and x64. -->
+<trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+    <security>
+        <requestedPrivileges>
+            <requestedExecutionLevel level="requireAdministrator" uiAccess="false"/>
+        </requestedPrivileges>
+    </security>
+</trustInfo>
+</assembly>

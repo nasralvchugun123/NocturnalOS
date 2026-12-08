@@ -1,0 +1,5 @@
+#define REACTOS_VERSION_DLL
+#define REACTOS_STR_FILE_DESCRIPTION  "NocturnalOS AMD RDNA2 Graphics Driver"
+#define REACTOS_STR_INTERNAL_NAME     "amdrdna2"
+#define REACTOS_STR_ORIGINAL_FILENAME "amdrdna2.sys"
+#include <reactos/version.rc>

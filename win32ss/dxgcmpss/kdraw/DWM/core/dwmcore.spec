@@ -1,0 +1,6 @@
+@ stdcall DwmCoreStartup()
+@ stdcall DwmCoreRunFrame(long)
+@ stdcall DwmCoreShutdown()
+@ stdcall DwmCoreShowFault(ptr long)
+@ stdcall DwmCoreQuery(ptr)
+@ stdcall DwmCoreSetOverlay(long)

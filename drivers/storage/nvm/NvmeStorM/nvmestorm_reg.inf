@@ -1,0 +1,14 @@
+; NVMeStorm NVMe storage miniport driver
+[AddReg]
+HKLM,"SYSTEM\CurrentControlSet\Services\nvmestorm","ErrorControl",0x00010001,0x00000000
+HKLM,"SYSTEM\CurrentControlSet\Services\nvmestorm","Group",0x00000000,"SCSI miniport"
+HKLM,"SYSTEM\CurrentControlSet\Services\nvmestorm","ImagePath",0x00020000,"system32\drivers\nvmestorm.sys"
+HKLM,"SYSTEM\CurrentControlSet\Services\nvmestorm","Start",0x00010001,0x00000000
+HKLM,"SYSTEM\CurrentControlSet\Services\nvmestorm","Type",0x00010001,0x00000001
+
+; Edge MSI or MSI-X instead of a line, also where firmware routed no line
+HKLM,"SYSTEM\CurrentControlSet\Services\nvmestorm\Parameters","MSISupported",0x00010001,0x00000001
+
+; Bind NVMe controllers (PCI class 01, subclass 08, prog-if 02) at boot
+HKLM,"SYSTEM\CurrentControlSet\Control\CriticalDeviceDatabase\PCI#CC_010802","Service",0x00000000,"nvmestorm"
+HKLM,"SYSTEM\CurrentControlSet\Control\CriticalDeviceDatabase\PCI#CC_010802","ClassGUID",0x00000000,"{4D36E97B-E325-11CE-BFC1-08002BE10318}"

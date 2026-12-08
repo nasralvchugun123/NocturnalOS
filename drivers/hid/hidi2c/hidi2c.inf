@@ -1,0 +1,43 @@
+; HIDI2C.INF
+
+; Installation file for HID over I2C devices and the ELAN1203 touchpad
+
+[Version]
+Signature  = "$Windows NT$"
+LayoutFile = layout.inf
+Class      = HIDClass
+ClassGUID  = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider   = %NocturnalOS%
+DriverVer  = 11/13/2026,0.01.0.0
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[Manufacturer]
+%GenericMfg% = GenericMfg
+
+[GenericMfg]
+%Elan1203.DeviceDesc% = HidI2cInstall,ACPI\ELAN1203
+%HidI2c.DeviceDesc%   = HidI2cInstall,ACPI\PNP0C50
+
+[HidI2cInstall.NT]
+CopyFiles = HidI2cCopyFiles.NT
+
+[HidI2cCopyFiles.NT]
+hidi2c.sys
+
+[HidI2cInstall.NT.Services]
+AddService = hidi2c, 0x00000002, HidI2cServiceInstall
+
+[HidI2cServiceInstall]
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 0
+ServiceBinary  = %12%\hidi2c.sys
+LoadOrderGroup = Extended Base
+
+[Strings]
+NocturnalOS = "NocturnalOS"
+GenericMfg = "(Standard system devices)"
+Elan1203.DeviceDesc = "ELAN1203 Precision Touchpad (I2C)"
+HidI2c.DeviceDesc = "I2C HID Device"

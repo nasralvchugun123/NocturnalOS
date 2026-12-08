@@ -1,0 +1,45 @@
+/*
+ * PROJECT:     NocturnalOS GUI first stage setup application
+ * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * PURPOSE:     Resource file
+ * COPYRIGHT:   Copyright 2008-2010 Matthias Kupfer <mkupfer@reactos.org>
+ *              Copyright 2008-2009 Dmitry Chapyshev <dmitry@reactos.org>
+ *              Copyright 2018-2026 Hermès Bélusca-Maïto <hermes.belusca-maito@reactos.org>
+ */
+
+#include <windef.h>
+#include <winuser.h>
+#include <commctrl.h>
+
+#include "resource.h"
+
+#define REACTOS_STR_FILE_DESCRIPTION    "NocturnalOS Setup"
+#define REACTOS_STR_INTERNAL_NAME       "NocturnalOSSetup"
+#define REACTOS_STR_ORIGINAL_FILENAME   "reactos.exe"
+#include <reactos/version.rc>
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+/* Icons */
+IDI_MAIN        ICON "res/setup.ico"
+IDI_ROSICON     ICON "res/roslogo.ico"
+IDI_WINICON     ICON "res/winlogo.ico"
+IDI_DISKDRIVE   ICON "res/drive_disk.ico"
+IDI_PARTITION   ICON "res/partition.ico"
+
+/* Bitmaps */
+IDB_WATERMARK   BITMAP "res/watermark.bmp"
+IDB_HEADER      BITMAP "res/header.bmp"
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "reactos_exe.manifest"
+
+/* UTF-8 */
+#pragma code_page(65001)
+
+/*
+ * English (US) is always compiled in: it carries all the wizard dialogs and
+ * strings, and it is the fallback when no resource exists for the user's
+ * language. Without it the wizard window is created empty.
+ * Other languages can be added below, using the lang/<xx-XX>.rc files.
+ */
+#include "lang/en-US.rc"
